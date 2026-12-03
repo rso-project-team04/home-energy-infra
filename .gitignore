@@ -1,0 +1,3 @@
+# odvisnosti, ki jih prenese `helm dependency build`
+nats/charts/
+

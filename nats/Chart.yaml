@@ -1,0 +1,9 @@
+apiVersion: v2
+name: nats-streams
+description: NATS z JetStreamom in streami za home-energy
+type: application
+version: 0.1.0
+dependencies:
+  - name: nats
+    version: 2.15.3
+    repository: https://nats-io.github.io/k8s/helm/charts/
