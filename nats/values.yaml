@@ -1,0 +1,12 @@
+nats:
+  fullnameOverride: nats
+
+  config:
+    jetstream:
+      enabled: true
+      fileStore:
+        pvc:
+          size: 1Gi
+
+  natsBox:
+    enabled: true
