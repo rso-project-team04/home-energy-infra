@@ -1,0 +1,21 @@
+# Razlike za okolje prod. Vse ostalo je iz values.yaml
+nats:
+  config:
+    jetstream:
+      fileStore:
+        pvc:
+          size: 5Gi
+
+  container:
+    env:
+      # Go naj začne sproščati pomnilnik pri ~80 % omejitve
+      GOMEMLIMIT: 200MiB
+    merge:
+      # requests = limits, kot priporoča NATS chart
+      resources:
+        requests:
+          cpu: 250m
+          memory: 256Mi
+        limits:
+          cpu: 250m
+          memory: 256Mi
