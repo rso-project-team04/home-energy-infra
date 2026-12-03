@@ -1,0 +1,33 @@
+# Po vsaki namestitvi ali posodobitvi ustvari oziroma posodobi streame.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-streams
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: create-streams
+          image: {{ .Values.streams.image }}
+          command: ["sh", "/scripts/create-streams.sh"]
+          env:
+            - name: NATS_URL
+              value: nats://nats:4222
+          volumeMounts:
+            - name: skripta
+              mountPath: /scripts
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 64Mi
+      volumes:
+        - name: skripta
+          configMap:
+            name: {{ .Release.Name }}-streams

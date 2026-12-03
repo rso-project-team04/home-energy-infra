@@ -1,0 +1,8 @@
+# Skripta za streame, zapakirana v ConfigMap, da jo Job lahko prebere.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-streams
+data:
+  create-streams.sh: |-
+{{ .Files.Get "files/create-streams.sh" | indent 4 }}
