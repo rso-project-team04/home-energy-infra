@@ -1,0 +1,19 @@
+# Staging (AKS): kot prod, a z manjšimi viri in diskom
+nats:
+  config:
+    jetstream:
+      fileStore:
+        pvc:
+          size: 1Gi
+
+  container:
+    env:
+      GOMEMLIMIT: 100MiB
+    merge:
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 100m
+          memory: 128Mi

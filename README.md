@@ -51,12 +51,13 @@ kubectl -n dev port-forward svc/nats 4222:4222
 
 ## Okolji
 
-| okolje | ukaz |
-| --- | --- |
-| dev (in lokalno) | `helm upgrade --install nats nats -n dev` |
-| prod | `helm upgrade --install nats nats -f nats/values-prod.yaml -n prod` |
+| okolje | kje | ukaz |
+| --- | --- | --- |
+| dev | lokalno (kind) | `helm upgrade --install nats nats -f nats/values-dev.yaml -n dev` |
+| staging | AKS | `helm upgrade --install nats nats -f nats/values-staging.yaml -n staging` |
+| prod | AKS | `helm upgrade --install nats nats -f nats/values-prod.yaml -n prod` |
 
-`prod` ima disk 5 GiB in fiksne vire (CPU, pomnilnik).
+NATS teče v vsakem imenskem prostoru posebej, skupaj s storitvami tistega okolja.
 
 ## Sprememba streama
 
